@@ -1,0 +1,49 @@
+# analysis_options.yaml
+
+# Incluye las reglas recomendadas de Flutter
+include: package:flutter_lints/flutter.yaml
+
+# Configuración del analizador
+analyzer:
+  # Excluir carpetas generadas
+  exclude:
+    - '**/*.g.dart'
+    - '**/*.freezed.dart'
+    - 'build/**'
+    - 'lib/generated/**'
+  
+  # Configuración de errores
+  errors:
+    # Convertir advertencias en errores (más estricto)
+    missing_required_param: error
+    missing_return: error
+    todo: ignore  # Permitir TODOs en desarrollo
+  
+  # Habilitar análisis de lenguaje adicional
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+# Reglas de lint personalizadas
+linter:
+  rules:
+    # Reglas de estilo
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_const_literals_to_create_immutables
+    - prefer_final_fields
+    - prefer_final_locals
+    
+    # Buenas prácticas
+    - always_declare_return_types
+    - avoid_print
+    - avoid_unnecessary_containers
+    - use_key_in_widget_constructors
+    
+    # Seguridad
+    - avoid_dynamic_calls
+    - no_logic_in_create_state
+    
+    # Documentación
+    # - public_member_api_docs
