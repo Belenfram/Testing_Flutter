@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:testing_demo/main.dart';
 
 void main() {
+  // TEST 1
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
     await tester.pumpWidget(const MyApp());
@@ -26,5 +27,55 @@ void main() {
     // Verify that our counter has incremented.
     expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
+  });
+
+  // TEST 2
+  testWidgets('Find the title and opening text.', (WidgetTester tester) async {
+    // Construir la app
+    await tester.pumpWidget(const MyApp());
+
+    // Verificar que existe el título en AppBar
+    expect(find.text('Flutter Demo Home Page'), findsOneWidget);
+
+    // Verificar que existe el texto descriptivo
+    expect(
+      find.text('You have pushed the button this many times:'),
+      findsOneWidget,
+    );
+
+    // Verificar que el contador inicia en 0
+    expect(find.text('0'), findsOneWidget);
+
+    // Verificar que existe el FloatingActionButton
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(find.byIcon(Icons.add), findsOneWidget);
+  });
+
+  // TEST 3
+  testWidgets('Multiple counter increments', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    // Verificar estado inicial
+    expect(find.text('0'), findsOneWidget);
+
+    // Incrementar 3 veces
+    final incrementButton = find.byIcon(Icons.add);
+
+    await tester.tap(incrementButton);
+    await tester.pump();
+    expect(find.text('1'), findsOneWidget);
+
+    await tester.tap(incrementButton);
+    await tester.pump();
+    expect(find.text('2'), findsOneWidget);
+
+    await tester.tap(incrementButton);
+    await tester.pump();
+    expect(find.text('3'), findsOneWidget);
+
+    // Verificar que los números anteriores ya no existen
+    expect(find.text('0'), findsNothing);
+    expect(find.text('1'), findsNothing);
+    expect(find.text('2'), findsNothing);
   });
 }

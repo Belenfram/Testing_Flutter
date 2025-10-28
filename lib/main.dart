@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'details_screen.dart'; //nueva pantalla
 
 void main() {
   runApp(const MyApp());
@@ -114,6 +115,20 @@ class _MyHomePageState extends State<MyHomePage> {
             Text(
               '$_counter',
               style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 30), // ← AGREGAR
+            // ← AGREGAR ESTE BOTÓN
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (context) => DetailsScreen(counter: _counter),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.info),
+              label: const Text('Ver Detalles'),
             ),
           ],
         ),

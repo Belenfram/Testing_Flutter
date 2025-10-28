@@ -5,28 +5,33 @@ void main() {
   group('Calculator Tests', () {
     final calculator = Calculator();
 
-    test('suma dos números correctamente', () {
+    // Test 1
+    test('add two numbers correctly', () {
       expect(calculator.add(2, 3), 5);
       expect(calculator.add(-1, 1), 0);
       expect(calculator.add(0, 0), 0);
     });
 
-    test('resta dos números correctamente', () {
+    // Test 2
+    test('subtract two numbers correctly', () {
       expect(calculator.subtract(5, 3), 2);
       expect(calculator.subtract(10, 15), -5);
     });
 
-    test('multiplica dos números correctamente', () {
+    // Test 3
+    test('multiply two numbers correctly', () {
       expect(calculator.multiply(4, 5), 20);
       expect(calculator.multiply(-2, 3), -6);
     });
 
-    test('divide dos números correctamente', () {
+    // Test 4
+    test('divide two numbers correctly', () {
       expect(calculator.divide(10, 2), 5.0);
       expect(calculator.divide(7, 2), 3.5);
     });
 
-    test('lanza error al dividir por cero', () {
+    // Test 5
+    test('throws error when dividing by zero', () {
       expect(() => calculator.divide(10, 0), throwsArgumentError);
     });
   });
